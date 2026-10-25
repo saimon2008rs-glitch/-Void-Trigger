@@ -20,7 +20,8 @@ const GameCanvas = ({
   inputControlsRef,
   currentPhase,
   gameMode,
-  phaseKills
+  phaseKills,
+  selectedShip
 }) => {
   const canvasRef = useRef(null);
   const targetsRef = useRef([]);
@@ -419,12 +420,13 @@ const GameCanvas = ({
 
     // Carregar Nave
     const shipImg = new Image();
-    shipImg.src = `ship-transparent.webp?v=${version}`;
+    const shipFile = selectedShip === 'green' ? 'ship-green.png' : 'ship-transparent.webp';
+    shipImg.src = `${shipFile}?v=${version}`;
     shipImg.onload = () => {
       shipImageRef.current = shipImg;
     };
     shipImg.onerror = () => {
-      shipImg.src = `/-Void-Trigger/ship-transparent.webp?v=${version}`;
+      shipImg.src = `/-Void-Trigger/${shipFile}?v=${version}`;
     };
 
     // Carregar Fundo: o modo infinito usa exclusivamente o background do buraco negro.
@@ -443,7 +445,7 @@ const GameCanvas = ({
       phaseBgImageRef.current = null;
       backgroundLayerRef.current = null;
     }
-  }, [currentPhase, gameMode]);
+  }, [currentPhase, gameMode, selectedShip]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

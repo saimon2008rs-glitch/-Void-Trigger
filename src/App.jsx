@@ -14,6 +14,7 @@ import {
   Shield,
   Maximize,
   Bot,
+  Rocket,
   Star,
   ChevronUp,
   Lock,
@@ -41,6 +42,11 @@ export default function App() {
     level: 1,
     highScore: parseInt(localStorage.getItem('highScore') || '0'),
     lives: 3,
+    ownedShips: {
+      default: true,
+      green: localStorage.getItem('ownedShipGreen') === 'true',
+    },
+    selectedShip: localStorage.getItem('selectedShip') || 'default',
     activePowerUps: {
       slowmo: 0,
       double: 0,
@@ -158,6 +164,29 @@ export default function App() {
         pendingPowerUps: { ...prev.pendingPowerUps, [powerUp]: true },
       };
     });
+  };
+
+  const buyGreenShip = () => {
+    const cost = 200;
+    setState(prev => {
+      if (prev.ownedShips.green || prev.coins < cost) return prev;
+      const remainingCoins = prev.coins - cost;
+      localStorage.setItem('coins', String(remainingCoins));
+      localStorage.setItem('ownedShipGreen', 'true');
+      localStorage.setItem('selectedShip', 'green');
+      return {
+        ...prev,
+        coins: remainingCoins,
+        ownedShips: { ...prev.ownedShips, green: true },
+        selectedShip: 'green',
+      };
+    });
+  };
+
+  const selectShip = (shipId) => {
+    if (!state.ownedShips[shipId]) return;
+    localStorage.setItem('selectedShip', shipId);
+    setState(prev => ({ ...prev, selectedShip: shipId }));
   };
 
   const handleScoreUpdate = useCallback((points) => {
@@ -569,6 +598,46 @@ export default function App() {
                     </button>
                   ))}
                 </div>
+
+                <div className="mt-10 border-t border-white/10 pt-8 sm:mt-12 sm:pt-10">
+                  <div className="mb-4 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                      <h3 className="flex items-center gap-2 text-xl font-black uppercase tracking-widest text-white sm:text-2xl"><Rocket className="h-6 w-6 text-emerald-400" /> Naves</h3>
+                      <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">Compre e selecione sua nave para as próximas partidas</p>
+                    </div>
+                    <span className="text-xs font-black text-amber-400">{state.coins} moedas</span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className={`flex flex-col gap-4 rounded-2xl border p-4 shadow-lg sm:flex-row sm:items-center sm:p-5 ${state.selectedShip === 'default' ? 'border-purple-400/60 bg-purple-500/10' : 'border-white/10 bg-slate-900/80'}`}>
+                      <div className="flex h-32 w-full items-center justify-center rounded-xl bg-slate-950/80 sm:h-36 sm:w-40">
+                        <img src="ship-transparent.webp" alt="Nave padrão" className="h-28 w-28 object-contain" />
+                      </div>
+                      <div className="flex flex-1 flex-col gap-3">
+                        <div>
+                          <h4 className="font-black uppercase tracking-wider text-white">Nave padrão</h4>
+                          <p className="mt-1 text-xs text-slate-500">A nave original do Void Trigger.</p>
+                        </div>
+                        <button type="button" onClick={() => selectShip('default')} className="rounded-xl border border-purple-400/40 bg-purple-500/15 px-4 py-2 text-xs font-black uppercase tracking-widest text-purple-200 transition-colors hover:bg-purple-500/25">{state.selectedShip === 'default' ? 'Selecionada' : 'Selecionar'}</button>
+                      </div>
+                    </div>
+                    <div className={`flex flex-col gap-4 rounded-2xl border p-4 shadow-lg sm:flex-row sm:items-center sm:p-5 ${state.selectedShip === 'green' ? 'border-emerald-400/60 bg-emerald-500/10' : 'border-emerald-500/20 bg-slate-900/80'}`}>
+                      <div className="flex h-32 w-full items-center justify-center rounded-xl bg-slate-950/80 sm:h-36 sm:w-40">
+                        <img src="ship-green.png" alt="Nave verde" className="h-28 w-28 object-contain" />
+                      </div>
+                      <div className="flex flex-1 flex-col gap-3">
+                        <div>
+                          <h4 className="font-black uppercase tracking-wider text-emerald-200">Nave verde</h4>
+                          <p className="mt-1 text-xs text-slate-500">Uma nova nave para sua coleção.</p>
+                        </div>
+                        {state.ownedShips.green ? (
+                          <button type="button" onClick={() => selectShip('green')} className="rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-black uppercase tracking-widest text-emerald-200 transition-colors hover:bg-emerald-500/25">{state.selectedShip === 'green' ? 'Selecionada' : 'Selecionar'}</button>
+                        ) : (
+                          <button type="button" onClick={buyGreenShip} disabled={state.coins < 200} className="flex items-center justify-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-2 text-xs font-black uppercase tracking-widest text-amber-200 transition-colors hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-40"><ShoppingCart className="h-4 w-4" /> Comprar · 200 moedas</button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </motion.aside>
           </>
@@ -667,6 +736,7 @@ export default function App() {
             currentPhase={state.currentPhase}
             gameMode={state.gameMode}
             phaseKills={state.phaseKills}
+            selectedShip={state.selectedShip}
           />
         )}
 
