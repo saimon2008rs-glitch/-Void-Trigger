@@ -429,10 +429,14 @@ const GameCanvas = ({
       shipImg.src = `/-Void-Trigger/${shipFile}?v=${version}`;
     };
 
-    // Carregar Fundo: o modo infinito usa exclusivamente o background do buraco negro.
-    if (gameMode === 'infinite' || currentPhase === 1) {
+    // Carregar Fundo: cada modo/fase mantém seu próprio cenário.
+    if (gameMode === 'infinite' || currentPhase === 1 || currentPhase === 2) {
       const bgImg = new Image();
-      const backgroundFile = gameMode === 'infinite' ? 'infinite-bg.jpg' : 'level1-bg.png';
+      const backgroundFile = gameMode === 'infinite'
+        ? 'infinite-bg.jpg'
+        : currentPhase === 2
+          ? 'level2-bg.jpg'
+          : 'level1-bg.png';
       bgImg.src = `${backgroundFile}?v=${version}`;
       bgImg.onload = () => {
         phaseBgImageRef.current = bgImg;
