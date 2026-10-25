@@ -430,13 +430,15 @@ const GameCanvas = ({
     };
 
     // Carregar Fundo: cada modo/fase mantém seu próprio cenário.
-    if (gameMode === 'infinite' || currentPhase === 1 || currentPhase === 2) {
+    if (gameMode === 'infinite' || currentPhase === 1 || currentPhase === 2 || currentPhase === 3) {
       const bgImg = new Image();
       const backgroundFile = gameMode === 'infinite'
         ? 'infinite-bg.jpg'
         : currentPhase === 2
           ? 'level2-bg.jpg'
-          : 'level1-bg.png';
+          : currentPhase === 3
+            ? 'level3-bg.jpg'
+            : 'level1-bg.png';
       bgImg.src = `${backgroundFile}?v=${version}`;
       bgImg.onload = () => {
         phaseBgImageRef.current = bgImg;
