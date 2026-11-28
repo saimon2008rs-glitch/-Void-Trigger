@@ -704,35 +704,41 @@ export default function App() {
 
             {state.menuSection === 'main' && (
               <section
-                aria-labelledby="about-void-trigger"
                 className="mt-8 w-full max-w-2xl rounded-2xl border border-white/10 bg-slate-950/75 p-5 text-left shadow-xl backdrop-blur-md sm:p-6"
               >
-                <h2 id="about-void-trigger" className="text-lg font-black uppercase tracking-wider text-white sm:text-xl">
-                  Jogo de tiro espacial grátis no navegador
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  Void Trigger é um jogo de ação espacial para jogar direto no navegador. Pilote sua nave,
-                  acerte alvos para ganhar pontos e moedas e tente sobreviver com três vidas.
-                </p>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <h3 className="text-sm font-bold text-purple-200">Modo carreira</h3>
+                <details>
+                  <summary className="cursor-pointer select-none text-base font-black uppercase tracking-wider text-white marker:text-cyan-300 sm:text-lg">
+                    Conheça mais do jogo
+                  </summary>
+                  <div className="mt-4 border-t border-white/10 pt-4">
+                    <h2 id="about-void-trigger" className="text-lg font-black uppercase tracking-wider text-white sm:text-xl">
+                      Jogo de tiro espacial grátis no navegador
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                      Void Trigger é um jogo de ação espacial para jogar direto no navegador. Pilote sua nave,
+                      acerte alvos para ganhar pontos e moedas e tente sobreviver com três vidas.
+                    </p>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <h3 className="text-sm font-bold text-purple-200">Modo carreira</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                          Avance por até 10 fases. O número de alvos que você precisa eliminar aumenta a cada fase.
+                        </p>
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-emerald-200">Modo infinito</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                          Jogue sem limite de tempo e tente alcançar sua maior pontuação antes de perder as vidas.
+                        </p>
+                      </div>
+                    </div>
+                    <h3 className="mt-4 text-sm font-bold text-cyan-200">Como jogar</h3>
                     <p className="mt-1 text-sm leading-relaxed text-slate-400">
-                      Avance por até 10 fases. O número de alvos que você precisa eliminar aumenta a cada fase.
+                      No computador, use as setas esquerda e direita para mover e Espaço ou seta para cima para atirar.
+                      No celular, use os botões na tela. Alvos especiais, moedas e power-ups ajudam a mudar cada partida.
                     </p>
                   </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-emerald-200">Modo infinito</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-400">
-                      Jogue sem limite de tempo e tente alcançar sua maior pontuação antes de perder as vidas.
-                    </p>
-                  </div>
-                </div>
-                <h3 className="mt-4 text-sm font-bold text-cyan-200">Como jogar</h3>
-                <p className="mt-1 text-sm leading-relaxed text-slate-400">
-                  No computador, use as setas esquerda e direita para mover e Espaço ou seta para cima para atirar.
-                  No celular, use os botões na tela. Alvos especiais, moedas e power-ups ajudam a mudar cada partida.
-                </p>
+                </details>
               </section>
             )}
 
