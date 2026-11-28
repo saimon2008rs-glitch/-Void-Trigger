@@ -702,6 +702,48 @@ export default function App() {
               </>
             )}
 
+            {state.menuSection === 'main' && (
+              <section
+                aria-labelledby="about-void-trigger"
+                className="mt-8 w-full max-w-2xl rounded-2xl border border-white/10 bg-slate-950/75 p-5 text-left shadow-xl backdrop-blur-md sm:p-6"
+              >
+                <h2 id="about-void-trigger" className="text-lg font-black uppercase tracking-wider text-white sm:text-xl">
+                  Jogo de tiro espacial grátis no navegador
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  Void Trigger é um jogo de ação espacial para jogar direto no navegador. Pilote sua nave,
+                  acerte alvos para ganhar pontos e moedas e tente sobreviver com três vidas.
+                </p>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <h3 className="text-sm font-bold text-purple-200">Modo carreira</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                      Avance por até 10 fases. O número de alvos que você precisa eliminar aumenta a cada fase.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-emerald-200">Modo infinito</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                      Jogue sem limite de tempo e tente alcançar sua maior pontuação antes de perder as vidas.
+                    </p>
+                  </div>
+                </div>
+                <h3 className="mt-4 text-sm font-bold text-cyan-200">Como jogar</h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                  No computador, use as setas esquerda e direita para mover e Espaço ou seta para cima para atirar.
+                  No celular, use os botões na tela. Alvos especiais, moedas e power-ups ajudam a mudar cada partida.
+                </p>
+                <a
+                  href="https://github.com/saimon2008rs-glitch/-Void-Trigger"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex text-sm font-bold text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 hover:text-cyan-200"
+                >
+                  Conheça o código-fonte no GitHub
+                </a>
+              </section>
+            )}
+
             <div className="mt-8 max-w-md text-center sm:mt-12">
               <p className="mb-4 text-xs text-slate-400 sm:text-sm">{state.menuSection === 'main' ? 'Escolha como quer jogar. No modo infinito, sobreviva e marque o maior número de pontos possível.' : <>Elimine <span className="font-bold text-white">{state.currentPhase * 10} inimigos</span> na fase atual para avançar. A velocidade dos alvos aumenta a cada fase.</>}</p>
               <div className="flex justify-center gap-6 sm:gap-8">
