@@ -733,14 +733,6 @@ export default function App() {
                   No computador, use as setas esquerda e direita para mover e Espaço ou seta para cima para atirar.
                   No celular, use os botões na tela. Alvos especiais, moedas e power-ups ajudam a mudar cada partida.
                 </p>
-                <a
-                  href="https://github.com/saimon2008rs-glitch/-Void-Trigger"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 inline-flex text-sm font-bold text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 hover:text-cyan-200"
-                >
-                  Conheça o código-fonte no GitHub
-                </a>
               </section>
             )}
 
