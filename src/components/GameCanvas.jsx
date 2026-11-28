@@ -273,7 +273,8 @@ const GameCanvas = ({
     const speedMult = gameState.isSlowMo ? 0.3 : 1;
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#fca5a5';
-    enemyBulletsRef.current.forEach(bullet => {
+    const enemyBullets = enemyBulletsRef.current;
+    enemyBullets.forEach(bullet => {
       bullet.x += bullet.vx * speedMult * frameScale;
       bullet.y += bullet.vy * speedMult * frameScale;
       ctx.beginPath();
@@ -290,41 +291,58 @@ const GameCanvas = ({
         bullet.toRemove = true;
       }
     });
-    enemyBulletsRef.current = enemyBulletsRef.current.filter(bullet => (
-      !bullet.toRemove && bullet.x > -30 && bullet.x < width + 30 && bullet.y > -30 && bullet.y < height + 30
-    ));
+    let enemyBulletWriteIndex = 0;
+    for (let i = 0; i < enemyBullets.length; i++) {
+      const bullet = enemyBullets[i];
+      if (!bullet.toRemove && bullet.x > -30 && bullet.x < width + 30 && bullet.y > -30 && bullet.y < height + 30) {
+        enemyBullets[enemyBulletWriteIndex++] = bullet;
+      }
+    }
+    enemyBullets.length = enemyBulletWriteIndex;
 
     // Update player bullets
-    bulletsRef.current.forEach(bullet => {
+    const playerBullets = bulletsRef.current;
+    const targets = targetsRef.current;
+    playerBullets.forEach(bullet => {
       bullet.y += bullet.vy * frameScale;
       ctx.fillStyle = '#fff';
       ctx.fillRect(bullet.x - 2, bullet.y - 10, 4, 20);
       
       // Check collision with targets (cada bala pode acertar apenas um alvo)
-      let bulletHit = false;
-      targetsRef.current = targetsRef.current.filter(target => {
-        if (bulletHit) return true;
+      for (let targetIndex = 0; targetIndex < targets.length; targetIndex++) {
+        const target = targets[targetIndex];
+        if (target.toRemove) continue;
         const hitRadius = target.radius + 10;
         const distSquared = (bullet.x - target.x) ** 2 + (bullet.y - target.y) ** 2;
         if (distSquared < hitRadius ** 2) {
           target.health -= 1;
           createExplosion(target.x, target.y, target.color);
           bullet.toRemove = true;
-          bulletHit = true;
 
           if (target.health <= 0) {
             const finalPoints = gameState.isDoublePoints ? target.points * 2 : target.points;
             gameState.onScoreUpdate(finalPoints);
             gameState.onEnemyDefeated();
             if (target.type === 'normal') fireEnemyRetaliation(target);
-            return false;
+            target.toRemove = true;
           }
-          return true;
+          break;
         }
-        return true;
-      });
+      }
     });
-    bulletsRef.current = bulletsRef.current.filter(b => !b.toRemove && b.y > -50);
+    let targetWriteIndex = 0;
+    for (let i = 0; i < targets.length; i++) {
+      const target = targets[i];
+      if (!target.toRemove) targets[targetWriteIndex++] = target;
+    }
+    targets.length = targetWriteIndex;
+
+    let playerBulletWriteIndex = 0;
+    for (let i = 0; i < playerBullets.length; i++) {
+      const bullet = playerBullets[i];
+      if (!bullet.toRemove && bullet.y > -50) playerBullets[playerBulletWriteIndex++] = bullet;
+    }
+    playerBullets.length = playerBulletWriteIndex;
 
     // Update targets
     targetsRef.current.forEach(target => {
@@ -395,9 +413,14 @@ const GameCanvas = ({
     }
 
     // Remove off-screen or hit targets
-    targetsRef.current = targetsRef.current.filter(t => 
-      !t.toRemove && t.x > -100 && t.x < width + 100 && t.y > -100 && t.y < height + 100
-    );
+    let targetInBoundsWriteIndex = 0;
+    for (let i = 0; i < targets.length; i++) {
+      const target = targets[i];
+      if (!target.toRemove && target.x > -100 && target.x < width + 100 && target.y > -100 && target.y < height + 100) {
+        targets[targetInBoundsWriteIndex++] = target;
+      }
+    }
+    targets.length = targetInBoundsWriteIndex;
 
     // Update particles
     particlesRef.current.forEach(p => {
@@ -410,7 +433,12 @@ const GameCanvas = ({
       ctx.fillRect(p.x, p.y, 4, 4);
     });
     ctx.globalAlpha = 1;
-    particlesRef.current = particlesRef.current.filter(p => p.life > 0);
+    let particleWriteIndex = 0;
+    for (let i = 0; i < particlesRef.current.length; i++) {
+      const particle = particlesRef.current[i];
+      if (particle.life > 0) particlesRef.current[particleWriteIndex++] = particle;
+    }
+    particlesRef.current.length = particleWriteIndex;
 
     requestRef.current = requestAnimationFrame(update);
   };
@@ -494,4 +522,4 @@ const GameCanvas = ({
   );
 };
 
-export default GameCanvas;
+export default React.memo(GameCanvas);

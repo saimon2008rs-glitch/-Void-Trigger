@@ -65,7 +65,6 @@ export default function App() {
 
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [isMenuPanelOpen, setIsMenuPanelOpen] = useState(false);
-  const [, setControls] = useState({ left: false, right: false, fire: false });
   const controlsRef = useRef({ left: false, right: false, fire: false });
   const levelUpTimeoutRef = useRef(null);
   const previousLevelRef = useRef(1);
@@ -84,7 +83,6 @@ export default function App() {
   const startGame = (phaseNum, mode = 'career') => {
     setIsMenuPanelOpen(false);
     controlsRef.current = { left: false, right: false, fire: false };
-    setControls({ left: false, right: false, fire: false });
     setState(prev => ({
       ...prev,
       activePowerUps: Object.keys(prev.pendingPowerUps).reduce((active, powerUp) => {
@@ -125,7 +123,6 @@ export default function App() {
 
   const returnToMenu = () => {
     controlsRef.current = { left: false, right: false, fire: false };
-    setControls({ left: false, right: false, fire: false });
     setIsMenuPanelOpen(false);
     setState(prev => ({ ...prev, isActive: false, isPaused: false, isGameOver: false, isPhaseComplete: false, menuSection: 'main', gameMode: 'career', isMenuOpen: true }));
   };
@@ -135,7 +132,6 @@ export default function App() {
     if (value && control === 'left') nextControls.right = false;
     if (value && control === 'right') nextControls.left = false;
     controlsRef.current = nextControls;
-    setControls(controlsRef.current);
   };
 
   const getPointerHandlers = (control) => ({
